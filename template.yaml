@@ -118,31 +118,31 @@ dns:
     - localhost.sec.qq.com
   default-nameserver:
     - 223.5.5.5
-    - 119.29.29.29
+    - 223.6.6.6
   proxy-server-nameserver:
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
+    - https://223.5.5.5/dns-query
+    - https://223.6.6.6/dns-query
   direct-nameserver:
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
+    - https://223.5.5.5/dns-query
+    - https://223.6.6.6/dns-query
   direct-nameserver-follow-policy: true
   nameserver-policy:
     'rule-set:private_domain': system
     'rule-set:bank_cn,cn_domain,steam_cn,games_download_cn,nvidia_cn,microsoft_cn':
-      - https://dns.alidns.com/dns-query
-      - https://doh.pub/dns-query
+      - https://223.5.5.5/dns-query
+      - https://223.6.6.6/dns-query
     '+.cn':
-      - https://dns.alidns.com/dns-query
-      - https://doh.pub/dns-query
+      - https://223.5.5.5/dns-query
+      - https://223.6.6.6/dns-query
     'vault.assumii.xyz':
-      - https://dns.alidns.com/dns-query
-      - https://doh.pub/dns-query
+      - https://223.5.5.5/dns-query
+      - https://223.6.6.6/dns-query
     '+.steamcontent.com':
-      - https://dns.alidns.com/dns-query
-      - https://doh.pub/dns-query
+      - https://223.5.5.5/dns-query
+      - https://223.6.6.6/dns-query
     '+.steamserver.net':
-      - https://dns.alidns.com/dns-query
-      - https://doh.pub/dns-query
+      - https://223.5.5.5/dns-query
+      - https://223.6.6.6/dns-query
   nameserver:
     - https://1.1.1.1/dns-query
     - https://8.8.8.8/dns-query
@@ -544,6 +544,12 @@ rule-providers:
     behavior: domain
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/biliintl.mrs
+  bilibili_domain:
+    type: http
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bilibili.mrs
   steam_cn:
     type: http
     interval: 86400
@@ -709,6 +715,7 @@ rules:
 
   # 7. Bilibili 分流（海外版走国外视频，国内版直连）
   - RULE-SET,biliintl_domain,🎬 国外视频
+  - RULE-SET,bilibili_domain,DIRECT
   - DOMAIN-KEYWORD,bilibili,DIRECT
 
   # 8. Cloudflare 验证与服务走美国节点
