@@ -721,7 +721,26 @@ rules:
   # 8. Cloudflare 验证与服务走美国节点
   - RULE-SET,cloudflare_domain,☁️ Cloudflare
 
-  # 9. AI 只走美国节点（置于 google_domain 之前，确保 Gemini 等走美国节点）
+  # 9. AI 只走美国节点（置于 google_domain 之前，确保 Antigravity / Codex / Claude / Gemini 等全流量走美国节点）
+  - DOMAIN-KEYWORD,antigravity,🤖 AI
+  - DOMAIN-KEYWORD,openai,🤖 AI
+  - PROCESS-NAME,Antigravity.exe,🤖 AI
+  - PROCESS-NAME,language_server.exe,🤖 AI
+  - PROCESS-NAME,codex.exe,🤖 AI
+  - PROCESS-NAME,Codex.exe,🤖 AI
+  - PROCESS-NAME,codex,🤖 AI
+  - PROCESS-NAME,codex-x86_64-pc-windows-msvc.exe,🤖 AI
+  - PROCESS-NAME,codex-aarch64-pc-windows-msvc.exe,🤖 AI
+  - PROCESS-NAME,ChatGPT.exe,🤖 AI
+  - PROCESS-NAME,ChatGPT,🤖 AI
+  - PROCESS-NAME,Claude.exe,🤖 AI
+  - PROCESS-NAME,claude.exe,🤖 AI
+  - PROCESS-NAME,claude,🤖 AI
+  - PROCESS-NAME,Cursor.exe,🤖 AI
+  - PROCESS-NAME,Windsurf.exe,🤖 AI
+  - PROCESS-NAME,com.openai.chatgpt,🤖 AI
+  - PROCESS-NAME,com.anthropic.claude,🤖 AI
+  - PROCESS-NAME,com.google.android.apps.bard,🤖 AI
   - RULE-SET,ai,🤖 AI
 
   # 10. 国外视频类走美国节点（置于 google_domain 之前，YouTube 与 Google 网页分离）
