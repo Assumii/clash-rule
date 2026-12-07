@@ -74,7 +74,6 @@ payload:
   - DOMAIN-SUFFIX,roongeimahwo.com
   - DOMAIN-SUFFIX,kaiwaijaicai.com
   - DOMAIN-SUFFIX,ourdvsss.com
-  - DOMAIN-SUFFIX,yirujs.com
 
   # Bilibili Telemetry
   - DOMAIN,data.bilibili.com
