@@ -34,6 +34,7 @@ hosts:
   '+.mcdn.bilivideo.cn': ['0.0.0.0']
   '+.edge.mountaintoys.cn': ['0.0.0.0']
   '+.h2.smtcdns.net': ['0.0.0.0']
+  '+.yirujs.com': ['0.0.0.0']
 
 sniffer:
   enable: true
@@ -706,6 +707,7 @@ rules:
   - DOMAIN-WILDCARD,*pcdn*.bilivideo.com,REJECT
   - DOMAIN-SUFFIX,szbdyd.com,REJECT
   - DOMAIN-SUFFIX,mountaintoys.cn,REJECT
+  - DOMAIN-SUFFIX,yirujs.com,REJECT
 
   # 5. 广告拦截
   - RULE-SET,category-ads-all,🛑 广告拦截
